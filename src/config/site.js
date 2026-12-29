@@ -1,26 +1,30 @@
 /**
  * Central place for personal details and external links.
- * Update the values marked TODO with your real contact details —
- * every section of the site reads from this file.
+ *
+ * Personal information is read from VITE_* environment variables
+ * (see .env.example). Set real values in .env.local for local dev
+ * and in Vercel project settings for production. The fallback
+ * values below are placeholders so the site still builds without
+ * any env configuration.
  */
+const env = import.meta.env;
+
 export const site = {
-  name: "Aiswarya B Unnithan",
-  brandName: "aiswarya.dev",
-  role: "Full-Stack Developer",
+  name: env.VITE_FULL_NAME || "Aiswarya B Unnithan",
+  brandName: env.VITE_BRAND_NAME || "aiswarya.dev",
+  role: env.VITE_ROLE || "Full-Stack Developer",
   tagline: "Backend-focused full-stack development",
-  location: "Arusha, Tanzania",
+  location: env.VITE_LOCATION || "Arusha, Tanzania",
 
-  // TODO: replace with your real email address
-  email: "your.email@example.com",
+  // Contact details — set real values via env vars
+  email: env.VITE_EMAIL || "your.email@example.com",
 
-  // TODO: replace with your real WhatsApp number, digits only,
-  // international format without "+" (e.g. 2557XXXXXXXX for Tanzania)
-  whatsappNumber: "255700000000",
+  // WhatsApp number: digits only, international format without "+"
+  // (e.g. 2557XXXXXXXX for Tanzania)
+  whatsappNumber: env.VITE_WHATSAPP_NUMBER || "255700000000",
 
-  github: "https://github.com/Aiswarya-B-Unnithan",
-
-  // TODO: replace with your real LinkedIn profile URL
-  linkedin: "https://www.linkedin.com/in/your-profile",
+  github: env.VITE_GITHUB_URL || "https://github.com/Aiswarya-B-Unnithan",
+  linkedin: env.VITE_LINKEDIN_URL || "https://www.linkedin.com/in/your-profile",
 };
 
 export const navLinks = [
